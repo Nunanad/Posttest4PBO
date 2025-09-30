@@ -32,10 +32,11 @@ Dalam sistem ini, abstraction diterapkan dengan membuat abstract class Karyawan 
 3. Update data karyawan
 4. Hapus karyawan
 5. Cari karyawan (by ID)
-6. Tampilkan info karyawan (by ID)
-7. Keluar
+6. Cari karyawan (by nama)
+7. Tampilkan info karyawan (by ID)
+8. Keluar
    
-## ALUR PROGRAM
+## ALUR PROGRAM (Diperbarui)
 1. User menjalankan program dari kelas utama App yang berada di package main.
 2. Program langsung menampilkan menu utama
    
@@ -81,7 +82,16 @@ Dalam sistem ini, abstraction diterapkan dengan membuat abstract class Karyawan 
    Jika data ditemukan → ditampilkan di layar.
    Jika tidak ditemukan → muncul pesan “Karyawan tidak ditemukan”.
 
-10. Jika user memilih menu 6
+10. Jika user memilih menu 6 
+
+   <img width="419" height="69" alt="image" src="https://github.com/user-attachments/assets/400fc4fc-cbc8-490f-b72d-b8fcd65956b3" />
+
+   User memasukkan nama karyawan yang ingin dicari
+   Sistem memanggil method cariKaryawanByNama().
+   Jika data ditemukan → ditampilkan di layar.
+   Jika tidak ditemukan → muncul pesan “Karyawan tidak ditemukan”.
+   
+11. Jika user memilih menu 7
 
     <img width="416" height="85" alt="image" src="https://github.com/user-attachments/assets/ddedd378-06d1-47cf-99bb-cbf8c5b4c359" />
 
@@ -89,7 +99,7 @@ Dalam sistem ini, abstraction diterapkan dengan membuat abstract class Karyawan 
     Jika tidak ditemukan → sistem menampilkan pesan kesalahan.
     Sistem menampilkan data lengkap karyawan termasuk durasi kontrak atau tunjangan
 
-11. Setelah setiap operasi (CRUD atau pencarian), sistem menampilkan status, misalnya:
+12. Setelah setiap operasi (CRUD atau pencarian), sistem menampilkan status, misalnya:
     “Karyawan berhasil ditambahkan”
     “Data berhasil diupdate”
     “Data berhasil dihapus”
@@ -115,6 +125,12 @@ Menghapus (DELETE)
 Mencari (SEARCH)
 
 Semua operasi dilakukan pada list lokal daftarKaryawan, jadi datanya tersimpan selama program berjalan.
+
+#### 1. Overloading
+
+   Overloading di cariKaryawan() berfungsi memberi fleksibilitas dalam mencari karyawan dengan cara berbeda (berdasarkan ID atau Nama) tanpa harus membuat nama    method baru, dan ditempatkan di LayananKaryawan karena class inilah yang bertugas mengatur/manipulasi data seluruh karyawan.
+
+   <img width="589" height="385" alt="image" src="https://github.com/user-attachments/assets/7bbf277b-d360-4f75-b5b1-abcdac3171ea" />
 
 ### 2. Package Model
 #### 1. Kelas Karyawan (Superclass untuk semua tipe karyawan.)
@@ -144,12 +160,34 @@ Semua operasi dilakukan pada list lokal daftarKaryawan, jadi datanya tersimpan s
 
    Method tampilkanInfo() di-override: menampilkan info dasar + durasi kontrak.
    <img width="626" height="125" alt="image" src="https://github.com/user-attachments/assets/07adc2f0-bce1-4279-8c19-105f000f72e6" />
+   
+#### 4. Interface Tunjangan
+
+   <img width="403" height="91" alt="image" src="https://github.com/user-attachments/assets/bc27fdd3-99c2-430a-99cf-533760436f8d" />
+
+   Interface Tunjangan berfungsi sebagai abstraction layer yang menetapkan aturan bahwa setiap class yang mengimplementasikannya wajib memiliki metode hitungTunjangan(). Dengan cara ini, interface bertindak seperti kontrak yang memaksa setiap class karyawan, baik karyawan tetap maupun kontrak, untuk mendefinisikan logika perhitungan tunjangan sesuai kebutuhan masing-masing.
+
+   <img width="398" height="103" alt="image" src="https://github.com/user-attachments/assets/abba137c-b24b-4707-b60e-23d436835f25" />
+   
+   Misal seperti gambar di atas, class Karyawan Kontrak tidak memerlukan tunjangan maka ada return = 0, interface tetap diterapkan tapi tidak berpengaruh apa apa pada class ini
+
+#### 5. Overriding
+
+<img width="617" height="209" alt="image" src="https://github.com/user-attachments/assets/1ce3cdab-802e-459a-b340-48ce0a08eb0a" />
+
+Method overriding tampilkanInfo() ada di subclass karena mereka ini merupakan turunan dari class induk Karyawan yang memiliki method abstrak untuk diturunkan sesuai kebutuhan tiap jenis karyawan. Dengan adanya override ini, saat objek KaryawanTetap atau KaryawanKontrak dipanggil menggunakan method tampilkanInfo(), sistem akan menampilkan detail lengkap sesuai karakteristik class masing masing, bukan sekadar informasi umum dari class induk. Fungsinya adalah memastikan bahwa setiap jenis karyawan bisa menampilkan informasi sesuai perannya.
+
+<img width="562" height="167" alt="image" src="https://github.com/user-attachments/assets/ec3a9251-d2b3-47bb-b46c-7b983d03fb43" />
 
 #### Ringkasan
 
 1. KaryawanTetap dan KaryawanKontrak mewarisi semua atribut dan method dari Karyawan.
 2. Method tampilkanInfo() berbeda sesuai tipe karyawan 
 3. Struktur ini memudahkan pengelolaan berbagai tipe karyawan di program.
+4. Menerapkan overriding, agar setiap jenis karyawan bisa menampilkan informasi sesuai kebutuhannya (misalnya karyawan tetap punya tunjangan, kontrak punya durasi kontrak).
+5. Menerapkan overloading, untuk menyederhanakan kode agar tidak perlu membuat banyak nama method berbeda.
+6. Membuat interface Tunjangan, Memberi fleksibilitas kalau nanti ada jenis karyawan lain yang juga punya tunjangan, tinggal implement Tunjangan tanpa harus mengubah class lain.
+7. Karyawan dijadikan abstract class karena dia hanya mendefinisikan kerangka umum untuk semua jenis karyawan (punya id, nama, jabatan, gaji, serta method tampilkanInfo() yang abstract).
 
 ### 3. Package Main
 Kelas utama program untuk menjalankan sistem manajemen data karyawan.
@@ -164,7 +202,8 @@ Program menampilkan menu utama berisi pilihan:
 3. Update Karyawan
 4. Hapus Karyawan
 5. Cari Karyawan (by ID)
-6. Tampilkan Info Karyawan (by ID)
+6. Cari Karyawan (by Nama)
+7. Tampilkan Info Karyawan (by ID)
 0. Keluar
 
 User memilih menu dengan memasukkan angka, kemudian program memproses input menggunakan switch-case.
